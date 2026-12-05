@@ -1,4 +1,4 @@
-module MUX2#(
+module MUX2 #(
     parameter XLEN = 32
 )(
     input [XLEN-1:0] in0_i,
@@ -8,7 +8,7 @@ module MUX2#(
 );
 
 always @(*) begin
-    if(sel_i == 1'b0)
+    if (sel_i == 1'b0)
         out_o = in0_i;
     else
         out_o = in1_i;

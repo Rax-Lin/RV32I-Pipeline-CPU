@@ -1,12 +1,12 @@
-module Instruction_Decode#(
+module Instruction_Decode #(
     parameter XLEN = 32
 )(
     input clk_i,
     input rst_i,
     input stall_i,
     input flush_i,
-    input [XLEN-1:0] pc_i,  
-    input [XLEN-1:0] instr_i, 
+    input [XLEN-1:0] pc_i,
+    input [XLEN-1:0] instr_i,
     input mem_read_i,
     input mem_write_i,
     input [4:0] rs1_i,
@@ -14,8 +14,8 @@ module Instruction_Decode#(
     input [4:0] rd_i,
     input [3:0] alu_control_i,
     input [XLEN-1:0] imm_i, // from immediate generator
-    input [XLEN-1:0] rs1_data_i, 
-    input [XLEN-1:0] rs2_data_i, 
+    input [XLEN-1:0] rs1_data_i,
+    input [XLEN-1:0] rs2_data_i,
     input [1:0] alu_src1_i,
     input [1:0] alu_src2_i,
     // For Mem stage
@@ -28,14 +28,14 @@ module Instruction_Decode#(
     // For WB stage
     input reg_we_i, // write enable signal for register file
 
-    output reg [XLEN-1:0] pc_o, 
+    output reg [XLEN-1:0] pc_o,
     output reg [XLEN-1:0] instr_o,
     output reg [4:0] rs1_o, // to register file
     output reg [4:0] rs2_o, // to register file
-    output reg [4:0] rd_o, 
+    output reg [4:0] rd_o,
     output reg [3:0] alu_control_o, // to ALU, from control unit
-    output reg [XLEN-1:0] imm_o, 
-    output reg [XLEN-1:0] rs1_data_o, 
+    output reg [XLEN-1:0] imm_o,
+    output reg [XLEN-1:0] rs1_data_o,
     output reg [XLEN-1:0] rs2_data_o,
     output reg [1:0] alu_src1_o,
     output reg [1:0] alu_src2_o,
@@ -48,12 +48,12 @@ module Instruction_Decode#(
     output reg [2:0] branch_type_o, // to exe stage for branch decision
     output reg branch_hit_o, // to instruction fetch stage
     output reg branch_taken_o, // to instruction fetch stage
-    // For WB stage 
+    // For WB stage
     output reg reg_we_o
 );
 
-always @(posedge clk_i)begin
-    if(rst_i)begin
+always @(posedge clk_i) begin
+    if (rst_i) begin
         pc_o <= 0;
         instr_o <= 32'h00000013; // NOP instruction
         branch_hit_o <= 0;
@@ -74,8 +74,7 @@ always @(posedge clk_i)begin
         alu_control_o <= 4'b1111; // NOP
         alu_src1_o <= 2'b00; // rs1
         alu_src2_o <= 2'b00; // rs2
-    end
-    else if(flush_i)begin
+    end else if (flush_i) begin
         pc_o <= pc_i;
         instr_o <= 32'h00000013; // NOP instruction
         branch_hit_o <= 0;
@@ -85,7 +84,7 @@ always @(posedge clk_i)begin
         is_jalr_o <= 0;
         branch_type_o <= 0;
         reg_we_o <= 0;
-        rs1_o <= 0; 
+        rs1_o <= 0;
         rs2_o <= 0;
         rd_o <= 0;
         imm_o <= 0;
@@ -96,8 +95,7 @@ always @(posedge clk_i)begin
         alu_control_o <= 4'b1111; // NOP
         alu_src1_o <= 2'b00; // rs1
         alu_src2_o <= 2'b00; // rs2
-    end
-    else if(stall_i)begin // On stall, insert a bubble (NOP) into the pipeline
+    end else if (stall_i) begin // Insert a bubble on load-use stall.
         pc_o <= pc_i;
         instr_o <= 32'h00000013; // NOP instruction
         branch_hit_o <= 0;
@@ -107,7 +105,7 @@ always @(posedge clk_i)begin
         is_jalr_o <= 0;
         branch_type_o <= 0;
         reg_we_o <= 0;
-        rs1_o <= 0; 
+        rs1_o <= 0;
         rs2_o <= 0;
         rd_o <= 0;
         imm_o <= 0;
@@ -118,8 +116,7 @@ always @(posedge clk_i)begin
         alu_control_o <= 4'b1111; // NOP
         alu_src1_o <= 2'b00; // rs1
         alu_src2_o <= 2'b00; // rs2
-    end
-    else begin
+    end else begin
         pc_o <= pc_i;
         instr_o <= instr_i;
         branch_hit_o <= branch_hit_i;
@@ -129,7 +126,7 @@ always @(posedge clk_i)begin
         is_jalr_o <= is_jalr_i;
         branch_type_o <= branch_type_i;
         reg_we_o <= reg_we_i;
-        rs1_o <= rs1_i; 
+        rs1_o <= rs1_i;
         rs2_o <= rs2_i;
         rd_o <= rd_i;
         imm_o <= imm_i;
@@ -142,7 +139,5 @@ always @(posedge clk_i)begin
         alu_src2_o <= alu_src2_i;
     end
 end
-
-
 
 endmodule

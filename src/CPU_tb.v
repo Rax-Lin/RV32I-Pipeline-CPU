@@ -3,7 +3,7 @@
 module CPU_tb;
 
 // Parameters
-parameter CLK_PERIOD = 10; // 10ns clock period, 100MHz
+parameter CLK_PERIOD = 10; // 100 MHz
 
 // Signals
 reg clk;
@@ -12,10 +12,12 @@ reg rst;
 // Instantiate the CPU
 CPU #(
     .XLEN(32),
-    .MEM_FILE("testcase/program2.txt") // Specify which test program to run
+    .MEM_FILE("tests/legacy/program2.txt") // Specify which test program to run
 ) uut (
     .clk_i(clk),
-    .rst_i(rst)
+    .rst_i(rst),
+    .trap_ack_i(1'b0),
+    .trap_resume_pc_i(32'b0)
 );
 
 // Clock generation
@@ -35,8 +37,6 @@ initial begin
 
     #(CLK_PERIOD * 100);
 
-    // Call the verification task inside the register file module.
-    // This is the recommended way to avoid hierarchical access issues in iverilog.
     uut.reg_file.print_regs();
 
     $display("Simulation finished.");

@@ -1,4 +1,4 @@
-module Execution#(
+module Execution #(
     parameter XLEN = 32
 )(
     input clk_i,
@@ -30,7 +30,7 @@ module Execution#(
     output reg alu_is_zero_o,
     output reg [XLEN-1:0] alu_src_output2_o,
     // For Mem stage
-    output reg branch_hit_o, 
+    output reg branch_hit_o,
     output reg branch_taken_o,
     output reg is_branch_o,
     output reg is_jal_o,
@@ -40,12 +40,12 @@ module Execution#(
     output reg mem_write_o,
 
     // For WB stage
-    output reg [4:0] rd_o, 
-    output reg reg_we_o 
+    output reg [4:0] rd_o,
+    output reg reg_we_o
 );
 
-always @(posedge clk_i)begin
-    if(rst_i)begin
+always @(posedge clk_i) begin
+    if (rst_i) begin
         PC_o <= 0;
         pc_plus_4_o <= 0;
         branch_target_address_o <= 0;
@@ -62,7 +62,7 @@ always @(posedge clk_i)begin
         mem_read_o <= 0;
         mem_write_o <= 0;
         reg_we_o <= 0;
-    end else if(flush_i) begin
+    end else if (flush_i) begin
         PC_o <= 0;
         pc_plus_4_o <= 0;
         branch_target_address_o <= 0;
@@ -79,8 +79,7 @@ always @(posedge clk_i)begin
         mem_read_o <= 0;
         mem_write_o <= 0;
         reg_we_o <= 0;
-    end
-    else begin
+    end else begin
         PC_o <= PC_i;
         pc_plus_4_o <= pc_plus_4_i;
         branch_target_address_o <= branch_target_address_i;
@@ -96,7 +95,7 @@ always @(posedge clk_i)begin
         rd_o <= rd_i;
         mem_read_o <= mem_read_i;
         mem_write_o <= mem_write_i;
-        reg_we_o <= reg_we_i; 
+        reg_we_o <= reg_we_i;
     end
 end
 

@@ -1,4 +1,4 @@
-module MUX3#(
+module MUX3 #(
     parameter XLEN = 32
 )(
     input [XLEN-1:0] in0_i,
@@ -9,9 +9,9 @@ module MUX3#(
 );
 
 always @(*) begin
-    if(sel_i == 2'b00)
+    if (sel_i == 2'b00)
         out_o = in0_i;
-    else if(sel_i == 2'b01)
+    else if (sel_i == 2'b01)
         out_o = in1_i;
     else
         out_o = in2_i;

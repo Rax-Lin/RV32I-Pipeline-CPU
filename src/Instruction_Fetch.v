@@ -1,4 +1,4 @@
-module Instruction_Fetch#(
+module Instruction_Fetch #(
     parameter XLEN = 32
 )(
     input clk_i,
@@ -8,7 +8,7 @@ module Instruction_Fetch#(
     // from instr mem
     input [XLEN-1:0] instr_i,
     // from program counter
-    input [XLEN-1:0] PC_i, 
+    input [XLEN-1:0] PC_i,
     // from BPU
     input branch_hit_i, // if the result is useful
     input branch_taken_i,
@@ -19,32 +19,28 @@ module Instruction_Fetch#(
     output reg branch_taken_o
 );
 
-always @(posedge clk_i)begin
-    if(rst_i)begin
+always @(posedge clk_i) begin
+    if (rst_i) begin
         PC_o <= 0;
         instr_o <= 32'h00000013; // NOP instruction
         branch_hit_o <= 0;
         branch_taken_o <= 0;
-    end
-    else if(flush_i)begin
-        PC_o <= PC_i; // flush the instruction and program counter when flush (branch misprediction)
+    end else if (flush_i) begin
+        PC_o <= PC_i; // flush on branch misprediction
         instr_o <= 32'h00000013; // NOP instruction
         branch_hit_o <= 0;
         branch_taken_o <= 0;
-    end
-    else if(stall_i)begin
-        PC_o <= PC_o; // do not update the instruction and program counter when stall
+    end else if (stall_i) begin
+        PC_o <= PC_o;
         instr_o <= instr_o;
         branch_hit_o <= branch_hit_o;
-        branch_taken_o <= branch_taken_o; // the decision of branch prediction unit
-    end
-    else begin
-        PC_o <= PC_i; // update the instruction and program counter when normal
+        branch_taken_o <= branch_taken_o;
+    end else begin
+        PC_o <= PC_i;
         instr_o <= instr_i;
         branch_hit_o <= branch_hit_i;
         branch_taken_o <= branch_taken_i;
     end
 end
-
 
 endmodule

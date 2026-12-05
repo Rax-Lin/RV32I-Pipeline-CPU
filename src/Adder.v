@@ -1,7 +1,6 @@
-module Adder#(
+module Adder #(
     parameter XLEN = 32
-)
-(
+)(
     input [XLEN-1:0] src1_i,
     input [XLEN-1:0] src2_i,
     output [XLEN-1:0] sum_o
